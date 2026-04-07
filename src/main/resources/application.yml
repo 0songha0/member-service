@@ -1,0 +1,24 @@
+spring:
+  profiles:
+    active: local
+
+jwt:
+  secret: ${JWT_SECRET}
+  access-token-expiry: 900      # 15분 (초)
+  refresh-token-expiry: 604800  # 7일 (초)
+
+encryption:
+  key: ${ENCRYPTION_KEY}
+
+member:
+  withdrawal-retention-days: 30
+  dormant-threshold-days: 365
+  lock-duration-minutes: 30
+
+rate-limit:
+  login: 10
+  signup: 5
+  general: 60
+
+cors:
+  allowed-origins: http://localhost:3000

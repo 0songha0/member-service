@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(gradle wrapper:*)",
+      "Bash(curl:*)",
+      "Bash(unzip:*)",
+      "Bash(/tmp/gradle-8.10/bin/gradle wrapper:*)",
+      "Bash(./gradlew test:*)",
+      "Bash(./gradlew clean build:*)",
+      "Bash(docker compose:*)",
+      "Bash(./gradlew bootRun:*)",
+      "Bash(lsof:*)",
+      "Bash(xargs kill -9:*)",
+      "Bash(tee:*)",
+      "Bash(/Users/sjmoon/Project/hayoung/member-service/docs/architecture.md:*)",
+      "Bash(./gradlew compileJava:*)",
+      "Bash(/Users/sjmoon/Project/hayoung/member-service/docs/DECISIONS.md:*)",
+      "Bash(/Users/sjmoon/Project/hayoung/member-service/docs/api-specification.md:*)",
+      "Bash(./gradlew clean:*)",
+      "Bash(wc:*)",
+      "Bash(ls:*)",
+      "Bash(grep:*)",
+      "Bash(git -C /Users/sjmoon/Project/hayoung/member-service status)",
+      "Bash(./gradlew build:*)"
+    ]
+  }
+}

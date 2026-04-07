@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:member-service;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        format_sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  flyway:
+    enabled: false
+
+jwt:
+  secret: test-jwt-secret-key-must-be-at-least-256-bits-long-123456
+  access-token-expiry: 900
+  refresh-token-expiry: 604800
+
+encryption:
+  key: 12345678901234567890123456789012
+
+member:
+  lock-duration-minutes: 30
+
+rate-limit:
+  login: 60
+  signup: 60
+  general: 300

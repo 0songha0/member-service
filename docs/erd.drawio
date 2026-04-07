@@ -1,0 +1,37 @@
+<mxfile host="65bd71144e">
+    <diagram id="erd-diagram" name="ERD">
+        <mxGraphModel dx="866" dy="731" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="member" value="&lt;b&gt;member&lt;/b&gt;&lt;hr/&gt;id BIGINT PK // 회원 ID&lt;br/&gt;email VARCHAR UNIQUE // 이메일&lt;br/&gt;password_hash VARCHAR // 비밀번호 해시&lt;br/&gt;nickname VARCHAR UNIQUE // 닉네임&lt;br/&gt;role VARCHAR // 역할&lt;br/&gt;status VARCHAR // 상태&lt;br/&gt;locked_until DATETIME NULL // 잠금 만료 시각&lt;br/&gt;last_login_at DATETIME NULL // 마지막 로그인 시각&lt;br/&gt;withdrawn_at DATETIME NULL // 탈퇴 시각&lt;br/&gt;created_at DATETIME // 생성 시각&lt;br/&gt;updated_at DATETIME // 수정 시각" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffaf2;strokeColor=#73726c;fontColor=#111111;fontSize=13;align=left;verticalAlign=top;spacing=10;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="140" width="280" height="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="member_privacy" value="&lt;b&gt;member_privacy&lt;/b&gt;&lt;hr/&gt;member_id BIGINT PK, FK // 회원 ID&lt;br/&gt;name_encrypted VARCHAR // 이름&lt;br/&gt;phone_encrypted VARCHAR // 전화번호&lt;br/&gt;phone_hash VARCHAR UNIQUE // 전화번호 해시 (중복 체크)&lt;br/&gt;birth_date_encrypted VARCHAR NULL // 생년월일&lt;br/&gt;created_at DATETIME // 생성 시각&lt;br/&gt;updated_at DATETIME // 수정 시각" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6fbff;strokeColor=#73726c;fontColor=#111111;fontSize=13;align=left;verticalAlign=top;spacing=10;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="160" width="290" height="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="audit_log" value="&lt;b&gt;audit_log&lt;/b&gt;&lt;hr/&gt;id BIGINT PK // 로그 ID&lt;br/&gt;actor_id BIGINT // 작업 수행자 ID&lt;br/&gt;actor_role VARCHAR // 작업 수행자 역할&lt;br/&gt;target_member_id BIGINT NULL // 작업 대상 회원 ID&lt;br/&gt;action VARCHAR // 작업 유형&lt;br/&gt;detail TEXT // 상세 정보&lt;br/&gt;ip_address VARCHAR // IP 주소&lt;br/&gt;created_at DATETIME // 생성 시각" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f8f8;strokeColor=#73726c;fontColor=#111111;fontSize=13;align=left;verticalAlign=top;spacing=10;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="430" width="290" height="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="login_history" value="&lt;b&gt;login_history&lt;/b&gt;&lt;hr/&gt;id BIGINT PK // 로그 ID&lt;br/&gt;member_id BIGINT NULL // 회원 ID&lt;br/&gt;email VARCHAR // 정규화된 이메일&lt;br/&gt;result VARCHAR // 로그인 결과&lt;br/&gt;ip_address VARCHAR // IP 주소&lt;br/&gt;user_agent VARCHAR NULL // 클라이언트 정보&lt;br/&gt;created_at DATETIME // 시도 시각" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3fff7;strokeColor=#73726c;fontColor=#111111;fontSize=13;align=left;verticalAlign=top;spacing=10;" parent="1" vertex="1">
+                    <mxGeometry x="860" y="430" width="290" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-member-privacy" value="1:1 has" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#73726c;fontColor=#111111;labelBackgroundColor=#ffffff;" parent="1" source="member" target="member_privacy" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-member-audit" value="referenced by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#73726c;fontColor=#111111;endArrow=block;labelBackgroundColor=#ffffff;" parent="1" source="member" target="audit_log" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge-member-login-history" value="referenced by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#73726c;fontColor=#111111;endArrow=block;labelBackgroundColor=#ffffff;" parent="1" source="member" target="login_history" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="260" y="710"/>
+                            <mxPoint x="830" y="710"/>
+                            <mxPoint x="830" y="540"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
